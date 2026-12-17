@@ -15,7 +15,6 @@
 
 ## Workflow
 
-- Plan first, then code once the plan is approved.
 - One feature per branch and per pull request. Never work directly on `main`.
 - The owner makes the commits and pushes. Suggest an English commit message.
 - Each step must fit in one session and leave the app working.
@@ -39,5 +38,6 @@
 
 ## Teaching
 
+- The owner writes the code. Claude explains, gives instructions and hints, then reviews. Claude writes feature code only when asked.
 - Explain each new Java or Spring concept once, by comparing it with Laravel.
 - Explain each design choice in one or two sentences, so the owner can defend it in an interview.
