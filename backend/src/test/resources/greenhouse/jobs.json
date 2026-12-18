@@ -1,0 +1,21 @@
+{
+  "jobs": [
+    {
+      "id": 1001,
+      "title": "Backend Developer ",
+      "location": { "name": "Toronto, Ontario, Canada" },
+      "absolute_url": "https://example.com/jobs/1001",
+      "first_published": "2026-12-01T09:00:00-05:00",
+      "requisition_id": "R-1",
+      "content": "&lt;p&gt;Java &amp;amp; Spring&lt;/p&gt;"
+    },
+    {
+      "id": 1002,
+      "title": "Data Engineer",
+      "location": { "name": "Remote Canada" },
+      "absolute_url": "https://example.com/jobs/1002",
+      "first_published": null,
+      "content": "&lt;p&gt;SQL&lt;/p&gt;"
+    }
+  ]
+}
