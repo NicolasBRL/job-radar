@@ -13,7 +13,9 @@ public record GreenhouseJobsResponse(List<Job> jobs) {
             String content,
             @JsonProperty("absolute_url") String absoluteUrl,
             @JsonProperty("first_published") OffsetDateTime firstPublished
-    ) {}
+    ) {
+    }
 
-    public record Location(String name) {}
+    public record Location(String name) {
+    }
 }

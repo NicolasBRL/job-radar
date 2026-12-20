@@ -11,8 +11,6 @@ public final class LocationFilter {
     private LocationFilter() {
     }
 
-    ;
-
     public static boolean isInScope(String location) {
         if (location == null) {
             return false;

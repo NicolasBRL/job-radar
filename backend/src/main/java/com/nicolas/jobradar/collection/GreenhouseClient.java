@@ -18,7 +18,7 @@ public class GreenhouseClient {
         this.restClient = builder.baseUrl(baseUrl).build();
     }
 
-    public List<CollectedPosting> fetchPostings(String slug){
+    public List<CollectedPosting> fetchPostings(String slug) {
         GreenhouseJobsResponse response = restClient.get()
                 .uri("/{slug}/jobs?content=true", slug)
                 .retrieve()

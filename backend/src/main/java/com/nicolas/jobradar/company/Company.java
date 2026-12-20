@@ -28,7 +28,8 @@ public class Company {
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
 
-    protected Company() {} // required by JPA
+    protected Company() {
+    } // required by JPA
 
     public Company(String name, Ats ats, String slug) {
         this.name = name;

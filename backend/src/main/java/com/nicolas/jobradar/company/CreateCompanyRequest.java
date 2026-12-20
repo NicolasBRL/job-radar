@@ -6,7 +6,7 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public record CreateCompanyRequest(
-        @NotBlank @Size(max=150) String name,
+        @NotBlank @Size(max = 150) String name,
         @NotNull Ats ats,
-        @NotBlank @Size(max=100) @Pattern(regexp = "^[a-z0-9-]+$") String slug) {
+        @NotBlank @Size(max = 100) @Pattern(regexp = "^[a-z0-9-]+$") String slug) {
 }
