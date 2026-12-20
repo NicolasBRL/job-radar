@@ -6,5 +6,9 @@ import java.util.List;
 
 public interface CompanyRepository extends JpaRepository<Company, Long> {
     List<Company> findAllByOrderByNameAsc();
+
     boolean existsByAtsAndSlug(Ats ats, String slug);
+
+    List<Company> findAllByActiveTrueAndAts(Ats ats);
 }
+
