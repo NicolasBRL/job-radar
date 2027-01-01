@@ -1,0 +1,22 @@
+[
+  {
+    "id": "l-1",
+    "text": "Backend Developer ",
+    "categories": { "location": "Toronto, ON", "allLocations": ["Toronto, ON", "Dallas, TX"] },
+    "hostedUrl": "https://example.com/jobs/l-1",
+    "description": "<p>Hello</p>",
+    "lists": [{ "text": "Requirements", "content": "<li>Java</li>" }],
+    "additional": "<p>Benefits</p>",
+    "createdAt": 1796133600000
+  },
+  {
+    "id": "l-2",
+    "text": "Data Engineer",
+    "categories": { "location": "Canada", "allLocations": ["Canada"] },
+    "hostedUrl": "https://example.com/jobs/l-2",
+    "description": "<p>SQL</p>",
+    "lists": [],
+    "additional": "",
+    "createdAt": 1796133600000
+  }
+]
