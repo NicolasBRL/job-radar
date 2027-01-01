@@ -18,26 +18,27 @@ public class JobCollector {
     private static final Logger log = LoggerFactory.getLogger(JobCollector.class);
 
     private final CompanyRepository companyRepository;
-    private final GreenhouseClient greenhouseClient;
+    private final List<JobBoardClient> clients;
     private final JobPostingService jobPostingService;
 
     public JobCollector(CompanyRepository companyRepository,
-                        GreenhouseClient greenhouseClient,
+                        List<JobBoardClient> clients,
                         JobPostingService jobPostingService) {
         this.companyRepository = companyRepository;
-        this.greenhouseClient = greenhouseClient;
+        this.clients = clients;
         this.jobPostingService = jobPostingService;
     }
 
     public CollectionResult collect() {
-        List<Company> companies = companyRepository.findAllByActiveTrueAndAts(Ats.GREENHOUSE);
+        List<Company> companies = companyRepository.findAllByActiveTrue();
         int matching = 0;
         int created = 0;
         List<String> failures = new ArrayList<>();
 
         for (Company company : companies) {
             try {
-                List<CollectedPosting> postings = greenhouseClient.fetchPostings(company.getSlug()).stream()
+                JobBoardClient client = clientFor(company.getAts());
+                List<CollectedPosting> postings = client.fetchPostings(company.getSlug()).stream()
                         .filter(posting -> LocationFilter.isInScope(posting.location()))
                         .toList();
 
@@ -50,5 +51,12 @@ public class JobCollector {
         }
 
         return new CollectionResult(companies.size(), matching, created, failures);
+    }
+
+    private JobBoardClient clientFor(Ats ats) {
+        return clients.stream()
+                .filter(client -> client.ats() == ats)
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException("No client for " + ats));
     }
 }

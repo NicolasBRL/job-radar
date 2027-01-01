@@ -2,7 +2,7 @@
 
 A mobile-first web app that collects developer job postings in Toronto, explains how well each one matches a profile, and tracks applications.
 
-> **Status:** early development. The features below are planned for the first version and are not built yet.
+> **Status:** early development. Daily collection from Greenhouse, Ashby and Lever works, with deduplication; the other features below are planned.
 
 ## Why
 

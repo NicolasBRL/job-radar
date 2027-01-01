@@ -18,7 +18,8 @@ public final class LocationFilter {
 
         String text = location.toLowerCase(Locale.ROOT);
         return PLACES.stream().anyMatch(text::contains)
-                || (text.contains("canada") && text.contains("remote"))
+                || ((text.contains("canada") || text.contains("ontario"))
+                    && (text.contains("remote") || text.contains("distributed")))
                 || Arrays.stream(text.split(";"))
                 .map(String::strip)
                 .anyMatch(tag -> tag.equals("canada"));

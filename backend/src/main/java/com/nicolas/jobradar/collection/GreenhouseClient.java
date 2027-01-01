@@ -1,5 +1,6 @@
 package com.nicolas.jobradar.collection;
 
+import com.nicolas.jobradar.company.Ats;
 import com.nicolas.jobradar.posting.CollectedPosting;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -9,7 +10,7 @@ import org.springframework.web.util.HtmlUtils;
 import java.util.List;
 
 @Component
-public class GreenhouseClient {
+public class GreenhouseClient implements JobBoardClient {
 
     private final RestClient restClient;
 
@@ -18,6 +19,12 @@ public class GreenhouseClient {
         this.restClient = builder.baseUrl(baseUrl).build();
     }
 
+    @Override
+    public Ats ats() {
+        return Ats.GREENHOUSE;
+    }
+
+    @Override
     public List<CollectedPosting> fetchPostings(String slug) {
         GreenhouseJobsResponse response = restClient.get()
                 .uri("/{slug}/jobs?content=true", slug)
