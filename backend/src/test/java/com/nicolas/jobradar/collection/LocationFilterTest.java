@@ -15,7 +15,9 @@ class LocationFilterTest {
             "Canada",
             "New York, NY; Canada",
             "NYC, SSF, TORONTO",
-            "Markham, ON"
+            "Markham, ON",
+            "Ontario - Remote",
+            "Distributed - Canada"
     })
     void acceptsLocationInScope(String location) {
         assertThat(LocationFilter.isInScope(location)).isTrue();
@@ -26,7 +28,8 @@ class LocationFilterTest {
             "Calgary, Alberta, Canada",
             "Montreal, Canada",
             "Remote US",
-            "San Francisco, CA"
+            "San Francisco, CA",
+            "Ottawa, Ontario"
     })
     void rejectsLocationOutOfScope(String location) {
         assertThat(LocationFilter.isInScope(location)).isFalse();

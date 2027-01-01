@@ -9,6 +9,6 @@ public interface CompanyRepository extends JpaRepository<Company, Long> {
 
     boolean existsByAtsAndSlug(Ats ats, String slug);
 
-    List<Company> findAllByActiveTrueAndAts(Ats ats);
+    List<Company> findAllByActiveTrue();
 }
 

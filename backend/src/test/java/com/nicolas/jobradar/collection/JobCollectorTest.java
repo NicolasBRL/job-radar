@@ -37,11 +37,24 @@ class JobCollectorTest {
     @MockitoBean
     private GreenhouseClient greenhouseClient;
 
+    @MockitoBean
+    private AshbyClient ashbyClient;
+
+    @MockitoBean
+    private LeverClient leverClient;
+
     @BeforeEach
     void cleanTables() {
         // Postings first: they reference companies.
         jobPostingRepository.deleteAll();
         companyRepository.deleteAll();
+    }
+
+    @BeforeEach
+    void assignBoards() {
+        when(greenhouseClient.ats()).thenReturn(Ats.GREENHOUSE);
+        when(ashbyClient.ats()).thenReturn(Ats.ASHBY);
+        when(leverClient.ats()).thenReturn(Ats.LEVER);
     }
 
     private void givenCompany(String slug) {
@@ -107,6 +120,20 @@ class JobCollectorTest {
         when(greenhouseClient.fetchPostings("acme")).thenReturn(List.of(posting("1", "Dev", "Toronto")));
 
         assertThat(jobCollector.collect()).isEqualTo(new CollectionResult(2, 1, 1, List.of("broken")));
+    }
+
+    @Test
+    void readsEachCompanyOnItsOwnBoard() {
+        companyRepository.save(new Company("acme", Ats.GREENHOUSE, "acme"));
+        companyRepository.save(new Company("globex", Ats.ASHBY, "globex"));
+        companyRepository.save(new Company("initech", Ats.LEVER, "initech"));
+        // Same id on purpose: uniqueness is per company.
+        List<CollectedPosting> postings = List.of(posting("1", "Dev", "Toronto"));
+        when(greenhouseClient.fetchPostings("acme")).thenReturn(postings);
+        when(ashbyClient.fetchPostings("globex")).thenReturn(postings);
+        when(leverClient.fetchPostings("initech")).thenReturn(postings);
+
+        assertThat(jobCollector.collect()).isEqualTo(new CollectionResult(3, 3, 3, List.of()));
     }
 
     @Test
