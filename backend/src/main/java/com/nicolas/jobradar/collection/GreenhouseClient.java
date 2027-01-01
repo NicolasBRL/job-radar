@@ -10,7 +10,7 @@ import org.springframework.web.util.HtmlUtils;
 import java.util.List;
 
 @Component
-public class GreenhouseClient implements JobBoardClient{
+public class GreenhouseClient implements JobBoardClient {
 
     private final RestClient restClient;
 
